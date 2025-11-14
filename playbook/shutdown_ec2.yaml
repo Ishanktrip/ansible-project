@@ -1,0 +1,9 @@
+---
+- hosts: all
+  become: true
+  gather_facts: yes
+
+  tasks:
+    - name: Shutdown only Ubuntu (Debian family) servers
+      ansible.builtin.command: /sbin/shutdown -h now
+      when: ansible_facts['os_family'] == "Debian"

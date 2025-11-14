@@ -1,0 +1,5 @@
+vault.pass
+group_vars/all/pass.yml
+*.pem
+__pycache__/
+

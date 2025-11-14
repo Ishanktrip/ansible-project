@@ -1,0 +1,23 @@
+---
+- hosts: localhost
+  connection: local
+  vars_files:
+    - ../group_vars/all/pass.yml
+
+  tasks:
+    - name: Start multiple EC2 instances with public IPs
+      amazon.aws.ec2_instance:
+       name: "{{ item.name }}"
+       key_name: "ansible-project"
+       instance_type: t2.micro
+       security_group: default
+       region: us-east-2
+       aws_access_key: "{{ ec2_access_key }}"
+       aws_secret_key: "{{ ec2_secret_key }}"
+       network:
+        assign_public_ip: true
+       image_id: "{{ item.image }}"
+      loop:
+       - { image: "ami-0a627a85fdcfabbaa", name: "manage-node-1" }
+       - { image: "ami-0f5fcdfbd140e4ab7", name: "manage-node-2" }
+       - { image: "ami-0f5fcdfbd140e4ab7", name: "manage-node-3" }
